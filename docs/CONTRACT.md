@@ -145,7 +145,7 @@ Banners in de Tunr-apps, beheerd in het dashboard en de Beheer-app (tab **Advert
 
 | Plek (`spot`) | Waar in de apps | Formaat | Verhouding |
 |---|---|---|---|
-| `discover` | Ontdek, bovenaan | **1200 × 300** px | 4 : 1 |
+| `discover` | Ontdek, onder Verder luisteren (zonder recente zenders: onder de uitgelichte zenders) | **1200 × 300** px | 4 : 1 |
 | `player` | Speler (zender), onder de speler en boven Vergelijkbare zenders | **1200 × 200** px | 6 : 1 |
 | `library` | Bibliotheek, bovenaan | **1200 × 300** px | 4 : 1 |
 
