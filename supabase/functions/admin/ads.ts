@@ -45,22 +45,30 @@ export function parseAdInput(b: Record<string, unknown>): AdInput | { error: str
 
 /** Rijen + kliktellingen → antwoord van ads_list. */
 export function cleanAdList(rows: unknown, clicks: unknown) {
-  const c = new Map<string, { total: number; last_30d: number }>();
+  const n = (v: unknown) => Math.max(0, Math.floor(Number(v) || 0));
+  type Counts = { clicks_total: number; clicks_30d: number; clicks_7d: number; clicks_today: number; views_total: number; views_30d: number; views_7d: number; views_today: number };
+  const c = new Map<string, Counts>();
   for (const x of Array.isArray(clicks) ? clicks : []) {
-    if (x && isAdId(x.id)) c.set(x.id, { total: Number(x.total) || 0, last_30d: Number(x.last_30d) || 0 });
+    if (x && isAdId(x.id)) {
+      c.set(x.id, {
+        clicks_total: n(x.total), clicks_30d: n(x.last_30d), clicks_7d: n(x.clicks_7d), clicks_today: n(x.clicks_today),
+        views_total: n(x.views_total), views_30d: n(x.views_30d), views_7d: n(x.views_7d), views_today: n(x.views_today),
+      });
+    }
   }
+  const zero: Counts = { clicks_total: 0, clicks_30d: 0, clicks_7d: 0, clicks_today: 0, views_total: 0, views_30d: 0, views_7d: 0, views_today: 0 };
   const ads = (Array.isArray(rows) ? rows : []).filter((r) => r && isAdId(r.id)).map((r) => ({
     id: r.id as string, spot: String(r.spot), title: String(r.title ?? ""), image_url: String(r.image_url), link_url: String(r.link_url),
     active: !!r.active, starts_on: r.starts_on ? String(r.starts_on).slice(0, 10) : null, ends_on: r.ends_on ? String(r.ends_on).slice(0, 10) : null,
     created_at: String(r.created_at ?? ""), updated_at: String(r.updated_at ?? ""),
-    clicks_total: c.get(r.id)?.total ?? 0, clicks_30d: c.get(r.id)?.last_30d ?? 0,
+    ...(c.get(r.id as string) ?? zero),
   }));
   return { spots: AD_SPOTS, ads };
 }
 
 // ---- uploaden (Supabase Storage, bucket "ads", openbaar leesbaar) ----
 export const AD_BUCKET = "ads";
-export const AD_MAX_BYTES = 3 * 1024 * 1024;
+export const AD_MAX_BYTES = 10 * 1024 * 1024;
 export const AD_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" };
 
 /** Invoer van ad_upload → pad in de bucket, of {error}. */
@@ -86,4 +94,28 @@ export function ownImagePath(base: string, url: unknown): string | null {
   if (!url.startsWith(prefix)) return null;
   const path = url.slice(prefix.length).split("?")[0];
   return /^(discover|player|library)\/[0-9a-f-]{36}\.(png|jpg|gif|webp)$/.test(path) ? path : null;
+}
+
+// ---- statistieken per dag (ad_stats) ----
+export const AD_STAT_DAYS = [7, 30, 90, 365];
+/** Invoer van ad_stats → {id|null, days}, of null. */
+export function parseAdStats(b: Record<string, unknown>): { id: string | null; days: number } | null {
+  const days = b.days === undefined || b.days === null ? 30 : Number(b.days);
+  if (!AD_STAT_DAYS.includes(days)) return null;
+  if (b.id === undefined || b.id === null || b.id === "") return { id: null, days };
+  return isAdId(b.id) ? { id: b.id, days } : null;
+}
+/** per_day uit SQL → nette lijst + samenvatting (totaal, klikratio in %). */
+export function cleanAdDays(raw: unknown, q: { id: string | null; days: number }) {
+  const n = (v: unknown) => Math.max(0, Math.floor(Number(v) || 0));
+  const per_day = (Array.isArray(raw) ? raw : [])
+    .filter((x) => x && typeof x.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.day))
+    .map((x) => ({ day: x.day as string, clicks: n(x.clicks), views: n(x.views) }));
+  const clicks = per_day.reduce((a, x) => a + x.clicks, 0), views = per_day.reduce((a, x) => a + x.views, 0);
+  return {
+    id: q.id, days: q.days,
+    range: { from: per_day[0]?.day ?? "", to: per_day[per_day.length - 1]?.day ?? "" },
+    per_day,
+    summary: { clicks, views, ctr: views > 0 ? Math.round((clicks / views) * 1000) / 10 : 0, max_clicks: Math.max(0, ...per_day.map((x) => x.clicks)), max_views: Math.max(0, ...per_day.map((x) => x.views)) },
+  };
 }

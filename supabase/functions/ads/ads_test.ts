@@ -1,5 +1,5 @@
 // deno test supabase/functions/ads/ads_test.ts
-import { clickTarget, CountLimiter, FALLBACK_URL, isBot, isHttpsUrl, isLive, publicList, SPOTS } from "./logic.ts";
+import { clickTarget, CountLimiter, FALLBACK_URL, isBot, isHttpsUrl, isLive, publicList, SPOTS, viewCounts } from "./logic.ts";
 
 const ok = (c: unknown, m: string) => { if (!c) throw new Error(m); };
 const ID = "3f2b8c1e-1d2a-4b5c-9e8f-0a1b2c3d4e5f";
@@ -46,4 +46,11 @@ Deno.test("robots tellen niet, limiet per IP", () => {
   ok(isBot("Googlebot/2.1") && isBot("curl/8") && !isBot("Mozilla/5.0 (iPhone)") && !isBot("Tunr/1.0.0"), "ua");
   const l = new CountLimiter(2, 1000);
   ok(l.hit("a", 0) && l.hit("a", 1) && !l.hit("a", 2) && l.hit("b", 2) && l.hit("a", 1000), "limiet");
+});
+
+Deno.test("weergave telt alleen voor een live advertentie en geen robot", () => {
+  ok(viewCounts([ROW], ID, "Tunr/1.0.0", NOW), "live");
+  ok(!viewCounts([ROW], ID, "Googlebot", NOW), "robot");
+  ok(!viewCounts([{ ...ROW, active: false }], ID, "Tunr/1.0.0", NOW), "uit");
+  ok(!viewCounts([ROW], "x", "Tunr/1.0.0", NOW) && !viewCounts([ROW], null, "Tunr/1.0.0", NOW), "onbekend");
 });

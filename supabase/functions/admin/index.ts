@@ -11,7 +11,8 @@
 //   ads_list    {}                   -> {spots:[{key,w,h}], ads:[{id,spot,title,image_url,link_url,active,starts_on,ends_on,…,clicks_total,clicks_30d}]}
 //   ad_save     {id?, spot, title?, image_url, link_url, active?, starts_on?, ends_on?} -> {ok, id}   (zonder id = nieuw)
 //   ad_delete   {id}                 -> {ok}                       (een geüploade afbeelding gaat mee)
-//   ad_upload   {spot, type, size}   -> {upload_url, image_url}    (PUT het bestand naar upload_url; 2 uur geldig; PNG/JPEG/GIF/WebP ≤ 3 MB)
+//   ad_stats    {id?, days?: 30}     -> {id, days, range, per_day:[{day,clicks,views}], summary:{clicks,views,ctr,…}} (days ∈ 7|30|90|365; zonder id = alle)
+//   ad_upload   {spot, type, size}   -> {upload_url, image_url}    (PUT het bestand naar upload_url; 2 uur geldig; PNG/JPEG/GIF/WebP ≤ 10 MB)
 //   Fouten: 401 {error:"unauthorized"}, 400/429/500/502/503 {error}.
 // Logboek (admin_audit): login, login_failed, login_locked, logout_all, build_link (platform/bestand), ad_save, ad_delete, ad_upload, cleanup; IP alleen gehasht.
 // Nooit loggen: wachtwoorden, tokens, sleutels, downloadlinks.
@@ -19,7 +20,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { bearer, FailureLog, GLOBAL_MAX, hashIp, LOCK_MAX, LOCK_WINDOW_S, lockRetryAfter, readToken, sameSecret, signToken } from "./auth.ts";
 import { cleanStats, parseRange } from "./stats.ts";
 import { cleanPresskit, parsePresskitMeta, PRESSKIT_META_URL, type PresskitMeta } from "./presskit.ts";
-import { AD_BUCKET, cleanAdList, isAdId, MAX_ADS, ownImagePath, parseAdInput, parseUpload, publicImageUrl } from "./ads.ts";
+import { AD_BUCKET, cleanAdDays, cleanAdList, parseAdStats, isAdId, MAX_ADS, ownImagePath, parseAdInput, parseUpload, publicImageUrl } from "./ads.ts";
 import { buildUrl, cleanManifest, emptyManifest, findBuild, isBuildPlatform, isValidBuildFile, LINK_TTL, type Manifest, MIN_KEY, signBuildToken } from "./builds.ts";
 
 const env = (k: string) => (Deno.env.get(k) ?? "").trim();
@@ -302,6 +303,13 @@ Deno.serve(async (req) => {
         for (const r of gone ?? []) await removeOwnImage(r.image_url);
         await audit("ad_delete", ipHash, String(body.id));
         return json({ ok: true });
+      }
+      case "ad_stats": {
+        const q = parseAdStats(body);
+        if (!q) return json({ error: "bad_range" }, 400);
+        const { data, error } = await db.rpc("tunr_ad_days", { p_id: q.id, p_days: q.days });
+        if (error) throw new Error(error.message);
+        return json(cleanAdDays(data, q));
       }
       case "ad_upload": {
         const u = parseUpload(body, crypto.randomUUID());

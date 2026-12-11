@@ -337,7 +337,31 @@ select option{background:#16161b}
 .st.wait{background:#ffb02022;color:#fde68a}
 .adempty{color:var(--dim);font-size:14px;padding:6px 0 2px}
 .warn{color:var(--warn)}
-@media (max-width:860px){.adgrid{grid-template-columns:1fr}.aditem{grid-template-columns:1fr}}
+.adnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.adnums div{background:#ffffff08;border:1px solid var(--stroke);border-radius:10px;padding:6px 9px;min-width:0}
+.adnums span{display:block;font-size:11px;font-weight:700;color:var(--dim)}
+.adnums b{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adnums b small{font-weight:600;color:var(--sec)}
+.adstats{margin-bottom:14px}
+.adstatbox{grid-column:1/-1;margin-top:4px;padding:14px 16px;border-radius:12px;background:#0d0d10;border:1px solid var(--stroke)}
+.ash{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ash h3{font-size:14px;font-weight:800}
+.chipsr{display:inline-flex;border:1px solid var(--stroke2);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700}
+.chipsr button{background:none;border:0;color:var(--sec);padding:6px 10px;cursor:pointer}
+.chipsr button.on{background:#fff;color:#000}
+.asum{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 6px;font-size:13px;color:var(--sec)}
+.asum b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums}
+.asum .k1::before,.asum .k2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.asum .k1::before{background:#22D3EE}
+.asum .k2::before{background:#FF5A1F}
+.achart{width:100%;height:170px;display:block}
+.achart .bar{fill:#22D3EE;opacity:.55}
+.achart .bar:hover{opacity:.9}
+.achart .ln{fill:none;stroke:#FF8A3D;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.achart .dot{fill:#FF5A1F}
+.achart .grid{stroke:#ffffff12;stroke-width:1}
+.achart text{fill:#7a7a84;font-size:10.5px}
+@media (max-width:860px){.adgrid{grid-template-columns:1fr}.aditem{grid-template-columns:1fr}.adnums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media (max-width:1060px){
   .builds{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -1,6 +1,7 @@
 // Functie ads: pure logica (geen netwerk of database), getest in ads_test.ts. Vorm: docs/CONTRACT.md (Advertenties).
 // GET /functions/v1/ads          -> {spots, ads}: de actieve banners per plek (openbaar, 5 min cache)
 // GET /functions/v1/ads?go=<id>  -> telt één klik (dag + advertentie, geen IP) en 302 naar de link van de adverteerder
+// GET|POST /functions/v1/ads?view=<id> -> telt één weergave (dag + advertentie, geen IP); 204
 
 /** Advertentieplekken met hun vaste formaat (pixels). Gelijk houden met admin/ads.ts en de apps. */
 export const SPOTS = {
@@ -17,6 +18,8 @@ export const FALLBACK_URL = "https://tunr.online/";
 export const LIST_TTL_MS = 60_000;
 export const COUNT_MAX = 20;
 export const COUNT_WINDOW_MS = 3600_000;
+/** Weergaven: hoogstens zoveel per IP per uur (de apps tellen zelf al hoogstens 1× per 10 minuten per advertentie). */
+export const VIEW_MAX = 300;
 
 export type AdRow = {
   id: string; spot: string; title: string; image_url: string; link_url: string;
@@ -85,4 +88,11 @@ export function clientIp(h: Headers): string {
   const g = (k: string) => (h.get(k) ?? "").trim();
   const xff = g("x-forwarded-for").split(",").map((s) => s.trim()).filter(Boolean);
   return (g("cf-connecting-ip") || g("x-real-ip") || xff[xff.length - 1] || "?").slice(0, 64);
+}
+
+/** Telt deze weergave? Alleen een bekende, live advertentie en geen robot. */
+export function viewCounts(rows: unknown, id: string | null, ua: string | null | undefined, now = new Date()): boolean {
+  if (!id || !UUID_RE.test(id) || isBot(ua)) return false;
+  const r = (Array.isArray(rows) ? rows as AdRow[] : []).find((x) => x?.id === id);
+  return !!r && isLive(r, now);
 }

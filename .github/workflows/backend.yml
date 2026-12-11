@@ -213,7 +213,7 @@ jobs:
             echo "::warning::login tijdelijk geblokkeerd (te veel mislukte pogingen)"
           else echo "::error::login gaf HTTP $code"; fail=1; fi
           # zonder (geldig) token geen gegevens
-          for a in stats builds build_link logout_all ads_list ad_save ad_delete ad_upload; do
+          for a in stats builds build_link logout_all ads_list ad_save ad_delete ad_upload ad_stats; do
             code=$(curl -s -o /tmp/b.json -w '%{http_code}' -X POST "$F/admin" -H "Content-Type: application/json" ${KEY:+-H "apikey: $KEY"} \
               -H "Authorization: Bearer eyJ2IjoxLCJlIjo5OTk5OTk5OTk5LCJzIjoiYWRtaW4ifQ.vervalstvervalstvervalstvervalstvervalstvvv" -d "{\"action\":\"$a\",\"platform\":\"apple\"}")
             case "$code" in 401) echo "::notice::$a vraagt om inloggen" ;; 503) echo "::warning::$a: functie nog niet ingericht" ;; *) echo "::error::$a zonder inloggen gaf HTTP $code"; fail=1 ;; esac
@@ -231,6 +231,8 @@ jobs:
           code=$(curl -s -o /dev/null -D /tmp/h.txt -w '%{http_code}' "$F/ads?go=00000000-0000-4000-8000-000000000000" -A "ci-rooktest-bot")
           if [ "$code" = 302 ] && [ "$(hdr location)" = "https://tunr.online/" ]; then echo "::notice::ads: onbekende klik gaat naar tunr.online"
           else echo "::error::ads?go gaf HTTP $code"; fail=1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$F/ads?view=00000000-0000-4000-8000-000000000000" -A "ci-rooktest-bot")
+          if [ "$code" = 204 ]; then echo "::notice::ads?view geeft 204"; else echo "::error::ads?view gaf HTTP $code"; fail=1; fi
           # een ander domein krijgt niets
           code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$F/admin" -H "Origin: https://example.com" -H "Content-Type: application/json" ${KEY:+-H "apikey: $KEY"} -d '{"action":"login"}')
           [ "$code" = 403 ] && echo "::notice::admin weigert andere domeinen" || { echo "::error::admin vanaf een ander domein gaf HTTP $code"; fail=1; }

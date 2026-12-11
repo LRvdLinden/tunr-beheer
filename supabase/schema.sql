@@ -243,6 +243,47 @@ grant execute on function public.tunr_ad_stats() to service_role;
 
 -- opslag voor geüploade advertentiebeelden (openbaar leesbaar; uploaden alleen via een kortgeldige link van functie admin)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('ads', 'ads', true, 3145728, array['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
+values ('ads', 'ads', true, 10485760, array['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
 on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
+
+-- weergaven per advertentie per dag (zelfde tabel als de kliks; geen IP of id)
+alter table public.ad_clicks add column if not exists views int not null default 0;
+
+create or replace function public.tunr_ad_view(p_id uuid) returns void
+language sql security definer set search_path = public as $$
+  insert into public.ad_clicks(ad_id, day, clicks, views)
+  select id, (now() at time zone 'utc')::date, 0, 1 from public.ads where id = p_id
+  on conflict (ad_id, day) do update set views = public.ad_clicks.views + 1;
+$$;
+
+-- tellingen per advertentie: vandaag, 7 en 30 dagen (t/m vandaag, UTC) en totaal
+create or replace function public.tunr_ad_stats() returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(json_build_object('id', ad_id,
+    'total', ct, 'last_30d', c30, 'clicks_7d', c7, 'clicks_today', c1,
+    'views_total', vt, 'views_30d', v30, 'views_7d', v7, 'views_today', v1)), '[]'::json)
+  from (select ad_id,
+      sum(clicks) as ct, sum(views) as vt,
+      coalesce(sum(clicks) filter (where day >= (now() at time zone 'utc')::date - 29), 0) as c30,
+      coalesce(sum(clicks) filter (where day >= (now() at time zone 'utc')::date - 6), 0) as c7,
+      coalesce(sum(clicks) filter (where day = (now() at time zone 'utc')::date), 0) as c1,
+      coalesce(sum(views) filter (where day >= (now() at time zone 'utc')::date - 29), 0) as v30,
+      coalesce(sum(views) filter (where day >= (now() at time zone 'utc')::date - 6), 0) as v7,
+      coalesce(sum(views) filter (where day = (now() at time zone 'utc')::date), 0) as v1
+    from public.ad_clicks group by ad_id) s;
+$$;
+
+-- per dag (laatste p_days dagen t/m vandaag, ook dagen met 0) voor één advertentie of (p_id null) alle samen
+create or replace function public.tunr_ad_days(p_id uuid, p_days int) returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(json_build_object('day', to_char(g.d, 'YYYY-MM-DD'), 'clicks', coalesce(x.c, 0), 'views', coalesce(x.v, 0)) order by g.d), '[]'::json)
+  from (select (now() at time zone 'utc')::date - (p_days - 1) + k as d from generate_series(0, p_days - 1) as k) g
+  left join (select day, sum(clicks) as c, sum(views) as v from public.ad_clicks
+             where (p_id is null or ad_id = p_id) and day >= (now() at time zone 'utc')::date - (p_days - 1)
+             group by day) x on x.day = g.d;
+$$;
+revoke all on function public.tunr_ad_view(uuid) from public, anon, authenticated;
+revoke all on function public.tunr_ad_days(uuid, int) from public, anon, authenticated;
+grant execute on function public.tunr_ad_view(uuid) to service_role;
+grant execute on function public.tunr_ad_days(uuid, int) to service_role;

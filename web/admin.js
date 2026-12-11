@@ -23,22 +23,22 @@
       "tab.overview": "Overzicht", "tab.ads": "Advertenties",
       "ad.sub": "Banners in de Tunr-apps (iPhone, iPad, Mac, Android, Windows en de webspeler). Upload een afbeelding (PNG, JPEG, GIF of WebP) of plak een URL, plus een link; de afbeelding moet het formaat van de plek hebben.",
       "ad.new": "Nieuwe advertentie", "ad.edit": "Advertentie bewerken", "ad.spot": "Plek", "ad.titleF": "Titel (ook voor schermlezers)",
-      "ad.image": "of plak een afbeeldings-URL (https)", "ad.imageF": "Afbeelding", "ad.upload": "Bestand uploaden", "ad.uploading": "Uploaden… {p}", "ad.uploaded": "Geüpload: {n} ({s})", "ad.badFile": "Kies een PNG, JPEG, GIF of WebP van maximaal 3 MB.", "ad.link": "Link bij tikken (https)", "ad.from": "Vanaf (optioneel)", "ad.to": "Tot en met (optioneel)",
+      "ad.image": "of plak een afbeeldings-URL (https)", "ad.imageF": "Afbeelding", "ad.upload": "Bestand uploaden", "ad.uploading": "Uploaden… {p}", "ad.uploaded": "Geüpload: {n} ({s})", "ad.badFile": "Kies een PNG, JPEG, GIF of WebP van maximaal 10 MB.", "ad.link": "Link bij tikken (https)", "ad.from": "Vanaf (optioneel)", "ad.to": "Tot en met (optioneel)",
       "ad.activeF": "Actief", "ad.preview": "Voorbeeld", "ad.noImage": "Nog geen afbeelding", "ad.tag": "Advertentie", "ad.save": "Opslaan", "ad.cancel": "Annuleren",
-      "ad.note": "Een klik telt anoniem (dag en advertentie, geen IP). Meerdere actieve advertenties op een plek: de app kiest er per keer één.",
+      "ad.note": "Weergaven en kliks tellen anoniem (dag en advertentie, geen IP); een weergave hoogstens 1× per 10 minuten per app. Meerdere actieve advertenties op een plek: de app kiest er per keer één.",
       "ad.s.discover": "Ontdek", "ad.s.discoverSub": "Bovenaan het scherm Ontdek",
       "ad.s.player": "Speler", "ad.s.playerSub": "In de speler, boven Vergelijkbare zenders",
       "ad.s.library": "Bibliotheek", "ad.s.librarySub": "Bovenaan de Bibliotheek",
-      "ad.size": "Formaat: {w} × {h} px ({r}) · PNG, JPEG, GIF of WebP, max. 3 MB (liefst ≤ 300 kB, GIF ≤ 1 MB)", "ad.fmt": "{w} × {h} px · {r}",
+      "ad.size": "Formaat: {w} × {h} px ({r}) · PNG, JPEG, GIF of WebP, max. 10 MB (liefst ≤ 300 kB, GIF ≤ 1 MB)", "ad.fmt": "{w} × {h} px · {r}",
       "ad.none": "Geen advertenties op deze plek; de plek is dan onzichtbaar in de apps.",
       "ad.on": "Actief", "ad.off": "Uit", "ad.wait": "Gepland", "ad.over": "Verlopen", "ad.always": "Altijd",
       "ad.range": "{a} t/m {b}", "ad.fromOnly": "vanaf {a}", "ad.toOnly": "t/m {b}",
-      "ad.clicks": "{t} kliks · {m} in 30 dagen", "ad.editB": "Bewerken", "ad.delete": "Verwijderen",
+      "ad.clicks": "{t} kliks · {m} in 30 dagen", "ad.n.today": "Vandaag", "ad.n.7": "7 dagen", "ad.n.30": "30 dagen", "ad.n.total": "Totaal", "ad.n.fmt": "{c} kliks", "ad.n.v": "{v}× getoond", "ad.stats": "Statistieken", "ad.statsClose": "Statistieken sluiten", "ad.all": "Alle advertenties", "ad.allSub": "Weergaven en kliks van alle advertenties samen", "ad.views": "Weergaven", "ad.clicksL": "Kliks", "ad.ctr": "Klikratio", "ad.chart": "{d}: {v} weergaven, {c} kliks", "ad.r.7": "Week", "ad.r.30": "Maand", "ad.r.90": "Kwartaal", "ad.r.365": "Jaar", "ad.nTitle": "{v} keer getoond · {c} kliks", "ad.editB": "Bewerken", "ad.delete": "Verwijderen",
       "ad.confirmDelete": "Advertentie \"{n}\" verwijderen? De kliks gaan ook weg.", "ad.saved": "Advertentie opgeslagen", "ad.deleted": "Advertentie verwijderd",
       "ad.chkOk": "Formaat klopt: {w} × {h} px.", "ad.chkRatio": "Let op: de afbeelding is {w} × {h} px; deze plek verwacht {ew} × {eh} px. Hij wordt bijgesneden.",
       "ad.chkSmall": "Let op: {w} × {h} px is kleiner dan {ew} × {eh} px en kan wazig worden.", "ad.chkFail": "De afbeelding laadt niet. Controleer de URL (https, openbaar).",
       "e.bad_spot": "Kies een plek.", "e.bad_image_url": "Vul een geldige afbeeldings-URL in die met https:// begint.", "e.bad_link_url": "Vul een geldige link in die met https:// begint.",
-      "e.bad_date": "Controleer de datums (einde niet vóór het begin).", "e.bad_type": "Alleen PNG, JPEG, GIF of WebP.", "e.too_large": "Het bestand is groter dan 3 MB.", "e.bad_size": "Het bestand is leeg.", "e.upload_failed": "Uploaden is mislukt. Probeer het opnieuw.", "e.too_many": "Maximaal 60 advertenties. Verwijder eerst een oude.", "e.not_found": "Deze advertentie bestaat niet meer.", "tab.downloads": "Downloads", "tab.settings": "Instellingen",
+      "e.bad_date": "Controleer de datums (einde niet vóór het begin).", "e.bad_type": "Alleen PNG, JPEG, GIF of WebP.", "e.too_large": "Het bestand is groter dan 10 MB.", "e.bad_size": "Het bestand is leeg.", "e.upload_failed": "Uploaden is mislukt. Probeer het opnieuw.", "e.too_many": "Maximaal 60 advertenties. Verwijder eerst een oude.", "e.not_found": "Deze advertentie bestaat niet meer.", "tab.downloads": "Downloads", "tab.settings": "Instellingen",
       "ov.refresh": "Vernieuwen", "ov.updated": "Bijgewerkt om {t}", "ov.loading": "Laden…",
       "ins.title": "Gebruikers", "ins.week": "Week", "ins.month": "Maand", "ins.quarter": "Kwartaal", "ins.year": "Jaar",
       "ins.range": "Periode", "ins.series": "Reeksen", "ins.prev": "Vorige periode", "ins.next": "Volgende periode",
@@ -93,22 +93,22 @@
       "tab.overview": "Overview", "tab.ads": "Ads",
       "ad.sub": "Banners in the Tunr apps (iPhone, iPad, Mac, Android, Windows and the web player). Upload an image (PNG, JPEG, GIF or WebP) or paste a URL, plus a link; the image must match the size of the spot.",
       "ad.new": "New ad", "ad.edit": "Edit ad", "ad.spot": "Spot", "ad.titleF": "Title (also for screen readers)",
-      "ad.image": "or paste an image URL (https)", "ad.imageF": "Image", "ad.upload": "Upload file", "ad.uploading": "Uploading… {p}", "ad.uploaded": "Uploaded: {n} ({s})", "ad.badFile": "Choose a PNG, JPEG, GIF or WebP of at most 3 MB.", "ad.link": "Link on tap (https)", "ad.from": "From (optional)", "ad.to": "Until (optional, inclusive)",
+      "ad.image": "or paste an image URL (https)", "ad.imageF": "Image", "ad.upload": "Upload file", "ad.uploading": "Uploading… {p}", "ad.uploaded": "Uploaded: {n} ({s})", "ad.badFile": "Choose a PNG, JPEG, GIF or WebP of at most 10 MB.", "ad.link": "Link on tap (https)", "ad.from": "From (optional)", "ad.to": "Until (optional, inclusive)",
       "ad.activeF": "Active", "ad.preview": "Preview", "ad.noImage": "No image yet", "ad.tag": "Ad", "ad.save": "Save", "ad.cancel": "Cancel",
-      "ad.note": "A click is counted anonymously (day and ad, no IP). Several active ads on one spot: the app picks one each time.",
+      "ad.note": "Views and clicks are counted anonymously (day and ad, no IP); a view at most once per 10 minutes per app. Several active ads on one spot: the app picks one each time.",
       "ad.s.discover": "Discover", "ad.s.discoverSub": "At the top of Discover",
       "ad.s.player": "Player", "ad.s.playerSub": "In the player, above Similar stations",
       "ad.s.library": "Library", "ad.s.librarySub": "At the top of the Library",
-      "ad.size": "Size: {w} × {h} px ({r}) · PNG, JPEG, GIF or WebP, max 3 MB (ideally ≤ 300 kB, GIF ≤ 1 MB)", "ad.fmt": "{w} × {h} px · {r}",
+      "ad.size": "Size: {w} × {h} px ({r}) · PNG, JPEG, GIF or WebP, max 10 MB (ideally ≤ 300 kB, GIF ≤ 1 MB)", "ad.fmt": "{w} × {h} px · {r}",
       "ad.none": "No ads on this spot; the spot is hidden in the apps.",
       "ad.on": "Active", "ad.off": "Off", "ad.wait": "Scheduled", "ad.over": "Expired", "ad.always": "Always",
       "ad.range": "{a} – {b}", "ad.fromOnly": "from {a}", "ad.toOnly": "until {b}",
-      "ad.clicks": "{t} clicks · {m} in 30 days", "ad.editB": "Edit", "ad.delete": "Delete",
+      "ad.clicks": "{t} clicks · {m} in 30 days", "ad.n.today": "Today", "ad.n.7": "7 days", "ad.n.30": "30 days", "ad.n.total": "Total", "ad.n.fmt": "{c} clicks", "ad.n.v": "shown {v}×", "ad.stats": "Statistics", "ad.statsClose": "Close statistics", "ad.all": "All ads", "ad.allSub": "Views and clicks of all ads together", "ad.views": "Views", "ad.clicksL": "Clicks", "ad.ctr": "Click rate", "ad.chart": "{d}: {v} views, {c} clicks", "ad.r.7": "Week", "ad.r.30": "Month", "ad.r.90": "Quarter", "ad.r.365": "Year", "ad.nTitle": "Shown {v} times · {c} clicks", "ad.editB": "Edit", "ad.delete": "Delete",
       "ad.confirmDelete": "Delete ad \"{n}\"? Its clicks are removed too.", "ad.saved": "Ad saved", "ad.deleted": "Ad deleted",
       "ad.chkOk": "Size is right: {w} × {h} px.", "ad.chkRatio": "Note: the image is {w} × {h} px; this spot expects {ew} × {eh} px. It will be cropped.",
       "ad.chkSmall": "Note: {w} × {h} px is smaller than {ew} × {eh} px and may look blurry.", "ad.chkFail": "The image doesn't load. Check the URL (https, public).",
       "e.bad_spot": "Choose a spot.", "e.bad_image_url": "Enter a valid image URL starting with https://.", "e.bad_link_url": "Enter a valid link starting with https://.",
-      "e.bad_date": "Check the dates (end not before start).", "e.bad_type": "Only PNG, JPEG, GIF or WebP.", "e.too_large": "The file is larger than 3 MB.", "e.bad_size": "The file is empty.", "e.upload_failed": "Upload failed. Please try again.", "e.too_many": "At most 60 ads. Delete an old one first.", "e.not_found": "This ad no longer exists.", "tab.downloads": "Downloads", "tab.settings": "Settings",
+      "e.bad_date": "Check the dates (end not before start).", "e.bad_type": "Only PNG, JPEG, GIF or WebP.", "e.too_large": "The file is larger than 10 MB.", "e.bad_size": "The file is empty.", "e.upload_failed": "Upload failed. Please try again.", "e.too_many": "At most 60 ads. Delete an old one first.", "e.not_found": "This ad no longer exists.", "tab.downloads": "Downloads", "tab.settings": "Settings",
       "ov.refresh": "Refresh", "ov.updated": "Updated at {t}", "ov.loading": "Loading…",
       "ins.title": "Users", "ins.week": "Week", "ins.month": "Month", "ins.quarter": "Quarter", "ins.year": "Year",
       "ins.range": "Period", "ins.series": "Series", "ins.prev": "Previous period", "ins.next": "Next period",
@@ -1041,7 +1041,7 @@
       $("adErr").classList.remove("hidden");
     } finally { btn.classList.remove("busy"); btn.disabled = false; $("ads").removeAttribute("aria-busy"); }
   }
-  $("adRefresh").addEventListener("click", loadAds);
+  $("adRefresh").addEventListener("click", () => { statCache.clear(); loadAds(); });
   function renderAds() {
     const box = $("ads");
     if (!ads) return;
@@ -1058,14 +1058,69 @@
             <div class="adprev${r6}"><img src="${esc(a.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer"><i class="adtag">${esc(t("ad.tag"))}</i></div>
             <div><div class="t">${esc(a.title || "—")}<span class="st ${st === "on" ? "on" : st === "wait" ? "wait" : "off"}">${esc(t(`ad.${st}`))}</span></div>
               <div class="u">${esc(a.link_url)}</div>
-              <div class="m">${esc(adRange(a))} · ${esc(t("ad.clicks", { t: nf(a.clicks_total || 0), m: nf(a.clicks_30d || 0) }))}</div></div>
-            <div class="acts"><button class="btn ghost sm" type="button" data-adedit="${esc(a.id)}">${esc(t("ad.editB"))}</button>
+              <div class="m">${esc(adRange(a))}</div>
+              <div class="adnums">${[["today", "clicks_today", "views_today"], ["7", "clicks_7d", "views_7d"], ["30", "clicks_30d", "views_30d"], ["total", "clicks_total", "views_total"]].map(([k, c, v]) =>
+                `<div title="${esc(t("ad.nTitle", { v: nf(a[v] || 0), c: nf(a[c] || 0) }))}"><span>${esc(t(`ad.n.${k}`))}</span><b>${esc(t("ad.n.fmt", { c: nf(a[c] || 0) }))} <small>· ${esc(t("ad.n.v", { v: nf(a[v] || 0) }))}</small></b></div>`).join("")}</div></div>
+            <div class="acts"><button class="btn ghost sm" type="button" data-adstats="${esc(a.id)}" aria-expanded="${openStats.has(a.id)}">${esc(t("ad.stats"))}</button>
+              <button class="btn ghost sm" type="button" data-adedit="${esc(a.id)}">${esc(t("ad.editB"))}</button>
               <button class="btn danger sm" type="button" data-addel="${esc(a.id)}">${esc(t("ad.delete"))}</button></div>
+            ${openStats.has(a.id) ? `<div class="adstatbox" data-stats="${esc(a.id)}"></div>` : ""}
           </li>`;
         }).join("")}</ul>` : `<p class="adempty">${esc(t("ad.none"))}</p>`}
       </article>`;
     }).join("");
+    $("adAll").classList.toggle("hidden", !list.length);
+    if (list.length) drawStats($("adAll"));
+    box.querySelectorAll("[data-stats]").forEach((el) => drawStats(el));
   }
+
+  // statistieken per dag (ad_stats): weergaven = staafjes, kliks = lijn; periode Week · Maand · Kwartaal · Jaar
+  const openStats = new Set(), statDays = new Map(), statCache = new Map();   // id ("" = alle) -> {at, data}
+  async function drawStats(el) {
+    const id = el.dataset.stats || "", days = statDays.get(id) || 30, key = `${id}:${days}`;
+    const head = `<div class="ash"><div><h3>${esc(id ? t("ad.stats") : t("ad.all"))}</h3>${id ? "" : `<p class="muted sm">${esc(t("ad.allSub"))}</p>`}</div>
+      <div class="chipsr" role="group">${[7, 30, 90, 365].map((d) => `<button type="button" data-sd="${d}" data-sid="${esc(id)}" class="${d === days ? "on" : ""}" aria-pressed="${d === days}">${esc(t(`ad.r.${d}`))}</button>`).join("")}</div></div>`;
+    const hit = statCache.get(key);
+    if (!hit || Date.now() - hit.at > 60_000) {
+      el.innerHTML = head + `<div class="asum muted">${esc(t("ov.loading"))}</div>`;
+      try {
+        const data = await call("ad_stats", { ...(id ? { id } : {}), days });
+        statCache.set(key, { at: Date.now(), data });
+      } catch (e) {
+        if (e.code !== "auth") el.innerHTML = head + `<div class="err">${esc(errText(e))}</div>`;
+        return;
+      }
+      if ((statDays.get(id) || 30) !== days) return;
+    }
+    const d = statCache.get(key).data, s = d.summary || {};
+    const ctr = new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(s.ctr || 0);
+    el.innerHTML = head + `<div class="asum"><span class="k1">${esc(t("ad.views"))} <b>${nf(s.views || 0)}</b></span><span class="k2">${esc(t("ad.clicksL"))} <b>${nf(s.clicks || 0)}</b></span><span>${esc(t("ad.ctr"))} <b>${ctr}%</b></span>
+      <span>${d.range && d.range.from ? esc(periodLabel(d.range.from, d.range.to)) : ""}</span></div>` + statChart(d.per_day || []);
+  }
+  function statChart(pd) {
+    const W = 800, H = 170, L = 34, R = 34, T = 8, B = 22, pw = W - L - R, ph = H - T - B;
+    const n = Math.max(pd.length, 1), mv = Math.max(1, ...pd.map((x) => x.views)), mc = Math.max(1, ...pd.map((x) => x.clicks));
+    const scale = (m) => { const r = niceScale(m, 4), ticks = []; for (let v = 0; v <= r.top + 1e-9; v += r.step) ticks.push(v); return { max: r.top, ticks }; };
+    const sv = scale(mv), sc = scale(mc);
+    const bw = pw / n, x = (i) => L + i * bw + bw / 2;
+    const yv = (v) => T + ph - (v / sv.max) * ph, yc = (v) => T + ph - (v / sc.max) * ph;
+    let g = "";
+    for (const tk of sv.ticks) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${yv(tk)}" y2="${yv(tk)}"/><text x="${L - 6}" y="${yv(tk) + 3.5}" text-anchor="end">${nf(tk)}</text>`;
+    for (const tk of sc.ticks) g += `<text x="${W - R + 6}" y="${yc(tk) + 3.5}">${nf(tk)}</text>`;
+    const bars = pd.map((p, i) => `<rect class="bar" x="${(L + i * bw + Math.min(1, bw * 0.15)).toFixed(1)}" width="${Math.max(1, bw - Math.min(2, bw * 0.3)).toFixed(1)}" y="${yv(p.views).toFixed(1)}" height="${(T + ph - yv(p.views)).toFixed(1)}"><title>${esc(t("ad.chart", { d: dateShort(p.day), v: nf(p.views), c: nf(p.clicks) }))}</title></rect>`).join("");
+    const line = pd.length > 1 ? `<polyline class="ln" points="${pd.map((p, i) => `${x(i).toFixed(1)},${yc(p.clicks).toFixed(1)}`).join(" ")}"/>` : "";
+    const dots = pd.length <= 31 ? pd.map((p, i) => p.clicks ? `<circle class="dot" cx="${x(i).toFixed(1)}" cy="${yc(p.clicks).toFixed(1)}" r="2.6"/>` : "").join("") : "";
+    const step = Math.ceil(n / 7);
+    const xl = pd.map((p, i) => (i % step === 0 || i === n - 1) && (i === n - 1 || n - 1 - i >= step / 2) ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(dateShort(p.day))}</text>` : "").join("");
+    return `<svg class="achart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t("ad.views"))} / ${esc(t("ad.clicksL"))}">${g}${bars}${line}${dots}${xl}</svg>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sd]");
+    if (!b) return;
+    statDays.set(b.dataset.sid || "", Number(b.dataset.sd));
+    const el = b.closest("[data-stats]");
+    if (el) drawStats(el);
+  });
   function fillSpotSelect() {
     const sel = $("afSpot"), v = sel.value;
     sel.innerHTML = (ads && ads.spots || []).map((sp) => `<option value="${esc(sp.key)}">${esc(t(`ad.s.${sp.key}`))} · ${sp.w} × ${sp.h}</option>`).join("");
@@ -1103,7 +1158,7 @@
   $("afImage").addEventListener("input", () => { clearTimeout(chkT); chkT = setTimeout(checkImage, 350); });
   $("afSpot").addEventListener("change", spotChanged);
   // uploaden: ad_upload geeft een kortgeldige link van Supabase Storage; daar gaat het bestand met PUT heen
-  const AD_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"], AD_MAX = 3 * 1024 * 1024;
+  const AD_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"], AD_MAX = 10 * 1024 * 1024;
   $("afFile").addEventListener("change", async () => {
     const f = $("afFile").files && $("afFile").files[0], out = $("afUp");
     $("afFile").value = "";
@@ -1163,6 +1218,8 @@
     } finally { b.disabled = false; }
   });
   $("ads").addEventListener("click", async (e) => {
+    const st = e.target.closest("[data-adstats]");
+    if (st) { const id = st.dataset.adstats; if (openStats.has(id)) openStats.delete(id); else openStats.add(id); renderAds(); return; }
     const ed = e.target.closest("[data-adedit]");
     if (ed) { openAdForm((ads.ads || []).find((a) => a.id === ed.dataset.adedit)); return; }
     const del = e.target.closest("[data-addel]");
