@@ -1055,7 +1055,7 @@
         ${items.length ? `<ul class="adlist">${items.map((a) => {
           const st = adState(a);
           return `<li class="aditem">
-            <div class="adprev${r6}"><img src="${esc(a.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer"><i class="adtag">${esc(t("ad.tag"))}</i></div>
+            <div class="adprev${r6}"><img src="${esc(a.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
             <div><div class="t">${esc(a.title || "—")}<span class="st ${st === "on" ? "on" : st === "wait" ? "wait" : "off"}">${esc(t(`ad.${st}`))}</span></div>
               <div class="u">${esc(a.link_url)}</div>
               <div class="m">${esc(adRange(a))}</div>
