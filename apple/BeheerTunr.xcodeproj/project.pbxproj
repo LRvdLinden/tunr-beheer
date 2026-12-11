@@ -14,6 +14,7 @@
 		2BD533A8D11836E2A0878E9E /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524015CC5D4F9D9531F2699B /* Localization.swift */; };
 		5F907EDF6F334172E98A1989 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D4BD54A6893DCF95CDAA31 /* Session.swift */; };
 		7536B0684F343D4AFF1CDF54 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768B1A96E926103FC5080D28 /* Config.swift */; };
+		789319B09B25EF0EA57368A9 /* AdsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6786F488055716B9D8769774 /* AdsView.swift */; };
 		7F03EAD187F493AFCB8647C0 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A622BE912DA657714B9D8286 /* Keychain.swift */; };
 		885687C7982ACF68C4007775 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE89A4CC7D761ED5BE6675D /* LoginView.swift */; };
 		8887AA57281E7459728C85CC /* BeheerTunrApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFE6C63A13911DEE50EF9D1 /* BeheerTunrApp.swift */; };
@@ -42,6 +43,7 @@
 		5C1BC0B0D5C55C9E026C56A3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		5CE840C44FA54083A6236680 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		63D1678E1F431EB654036F5B /* LockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockView.swift; sourceTree = "<group>"; };
+		6786F488055716B9D8769774 /* AdsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsView.swift; sourceTree = "<group>"; };
 		698972977435C7C8FFC4AB97 /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
 		768B1A96E926103FC5080D28 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		8AC80C51C9B07D481ABDAFEE /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 		CADD75015079DB08F1FB7805 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				6786F488055716B9D8769774 /* AdsView.swift */,
 				DE89A6A80A3BA2E80F0A4576 /* DownloadsView.swift */,
 				8DFDFDBE38537B4745BE0D87 /* InsightsChart.swift */,
 				63D1678E1F431EB654036F5B /* LockView.swift */,
@@ -225,6 +228,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E144EA2FFC0453429A13EF13 /* AdminAPI.swift in Sources */,
+				789319B09B25EF0EA57368A9 /* AdsView.swift in Sources */,
 				CDBACB11D6677A1698267B37 /* BeheerTheme.swift in Sources */,
 				8887AA57281E7459728C85CC /* BeheerTunrApp.swift in Sources */,
 				BA5C5CEEFE265D48E38D5A78 /* Components.swift in Sources */,
@@ -304,7 +308,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = EU3UY476T6;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -372,7 +376,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = EU3UY476T6;
 				ENABLE_NS_ASSERTIONS = NO;
