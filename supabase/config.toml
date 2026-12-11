@@ -12,3 +12,7 @@ verify_jwt = false
 # Openbaar: presskit-download tellen + doorsturen naar tunr.online (eigen limiet, geen JWT; link in de footer van tunr.online).
 [functions.presskit]
 verify_jwt = false
+
+# Openbaar: actieve advertenties voor de Tunr-apps + klik tellen en doorsturen (eigen limiet, geen JWT).
+[functions.ads]
+verify_jwt = false

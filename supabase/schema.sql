@@ -196,3 +196,53 @@ revoke all on function public.tunr_presskit_hit(text) from public, anon, authent
 revoke all on function public.tunr_presskit_stats() from public, anon, authenticated;
 grant execute on function public.tunr_presskit_hit(text) to service_role;
 grant execute on function public.tunr_presskit_stats() to service_role;
+
+-- advertenties (functie ads = openbaar, functie admin = beheer). Plekken en formaten: docs/CONTRACT.md (Advertenties).
+create table if not exists public.ads (
+  id uuid primary key default gen_random_uuid(),
+  spot text not null,
+  title text not null default '',
+  image_url text not null,
+  link_url text not null,
+  active boolean not null default true,
+  starts_on date,
+  ends_on date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists ads_spot on public.ads(spot);
+-- kliks per advertentie per dag (UTC); geen IP of andere gegevens
+create table if not exists public.ad_clicks (
+  ad_id uuid not null references public.ads(id) on delete cascade,
+  day date not null,
+  clicks int not null default 0,
+  primary key (ad_id, day)
+);
+alter table public.ads enable row level security;
+alter table public.ad_clicks enable row level security;
+
+create or replace function public.tunr_ad_click(p_id uuid) returns void
+language sql security definer set search_path = public as $$
+  insert into public.ad_clicks(ad_id, day, clicks)
+  select id, (now() at time zone 'utc')::date, 1 from public.ads where id = p_id
+  on conflict (ad_id, day) do update set clicks = public.ad_clicks.clicks + 1;
+$$;
+
+-- kliks per advertentie: totaal en laatste 30 dagen (t/m vandaag, UTC)
+create or replace function public.tunr_ad_stats() returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(json_build_object('id', ad_id, 'total', t, 'last_30d', m)), '[]'::json)
+  from (select ad_id, sum(clicks) as t,
+               sum(clicks) filter (where day >= (now() at time zone 'utc')::date - 29) as m
+        from public.ad_clicks group by ad_id) s;
+$$;
+revoke all on function public.tunr_ad_click(uuid) from public, anon, authenticated;
+revoke all on function public.tunr_ad_stats() from public, anon, authenticated;
+grant execute on function public.tunr_ad_click(uuid) to service_role;
+grant execute on function public.tunr_ad_stats() to service_role;
+
+-- opslag voor geüploade advertentiebeelden (openbaar leesbaar; uploaden alleen via een kortgeldige link van functie admin)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('ads', 'ads', true, 3145728, array['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
+on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;

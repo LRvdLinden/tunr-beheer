@@ -20,7 +20,25 @@
       "login.busy": "Bezig…", "login.missing": "Vul je gebruikersnaam en wachtwoord in.",
       "setup.title": "Nog niet ingericht",
       "setup.text": "Het Supabase-project van Tunr is nog niet gekoppeld. Zet de publieke URL en de publishable key in web/config.js en publiceer het dashboard opnieuw.",
-      "tab.overview": "Overzicht", "tab.downloads": "Downloads", "tab.settings": "Instellingen",
+      "tab.overview": "Overzicht", "tab.ads": "Advertenties",
+      "ad.sub": "Banners in de Tunr-apps (iPhone, iPad, Mac, Android, Windows en de webspeler). Upload een afbeelding (PNG, JPEG, GIF of WebP) of plak een URL, plus een link; de afbeelding moet het formaat van de plek hebben.",
+      "ad.new": "Nieuwe advertentie", "ad.edit": "Advertentie bewerken", "ad.spot": "Plek", "ad.titleF": "Titel (ook voor schermlezers)",
+      "ad.image": "of plak een afbeeldings-URL (https)", "ad.imageF": "Afbeelding", "ad.upload": "Bestand uploaden", "ad.uploading": "Uploaden… {p}", "ad.uploaded": "Geüpload: {n} ({s})", "ad.badFile": "Kies een PNG, JPEG, GIF of WebP van maximaal 3 MB.", "ad.link": "Link bij tikken (https)", "ad.from": "Vanaf (optioneel)", "ad.to": "Tot en met (optioneel)",
+      "ad.activeF": "Actief", "ad.preview": "Voorbeeld", "ad.noImage": "Nog geen afbeelding", "ad.tag": "Advertentie", "ad.save": "Opslaan", "ad.cancel": "Annuleren",
+      "ad.note": "Een klik telt anoniem (dag en advertentie, geen IP). Meerdere actieve advertenties op een plek: de app kiest er per keer één.",
+      "ad.s.discover": "Ontdek", "ad.s.discoverSub": "Bovenaan het scherm Ontdek",
+      "ad.s.player": "Speler", "ad.s.playerSub": "In de speler, boven Vergelijkbare zenders",
+      "ad.s.library": "Bibliotheek", "ad.s.librarySub": "Bovenaan de Bibliotheek",
+      "ad.size": "Formaat: {w} × {h} px ({r}) · PNG, JPEG, GIF of WebP, max. 3 MB (liefst ≤ 300 kB, GIF ≤ 1 MB)", "ad.fmt": "{w} × {h} px · {r}",
+      "ad.none": "Geen advertenties op deze plek; de plek is dan onzichtbaar in de apps.",
+      "ad.on": "Actief", "ad.off": "Uit", "ad.wait": "Gepland", "ad.over": "Verlopen", "ad.always": "Altijd",
+      "ad.range": "{a} t/m {b}", "ad.fromOnly": "vanaf {a}", "ad.toOnly": "t/m {b}",
+      "ad.clicks": "{t} kliks · {m} in 30 dagen", "ad.editB": "Bewerken", "ad.delete": "Verwijderen",
+      "ad.confirmDelete": "Advertentie \"{n}\" verwijderen? De kliks gaan ook weg.", "ad.saved": "Advertentie opgeslagen", "ad.deleted": "Advertentie verwijderd",
+      "ad.chkOk": "Formaat klopt: {w} × {h} px.", "ad.chkRatio": "Let op: de afbeelding is {w} × {h} px; deze plek verwacht {ew} × {eh} px. Hij wordt bijgesneden.",
+      "ad.chkSmall": "Let op: {w} × {h} px is kleiner dan {ew} × {eh} px en kan wazig worden.", "ad.chkFail": "De afbeelding laadt niet. Controleer de URL (https, openbaar).",
+      "e.bad_spot": "Kies een plek.", "e.bad_image_url": "Vul een geldige afbeeldings-URL in die met https:// begint.", "e.bad_link_url": "Vul een geldige link in die met https:// begint.",
+      "e.bad_date": "Controleer de datums (einde niet vóór het begin).", "e.bad_type": "Alleen PNG, JPEG, GIF of WebP.", "e.too_large": "Het bestand is groter dan 3 MB.", "e.bad_size": "Het bestand is leeg.", "e.upload_failed": "Uploaden is mislukt. Probeer het opnieuw.", "e.too_many": "Maximaal 60 advertenties. Verwijder eerst een oude.", "e.not_found": "Deze advertentie bestaat niet meer.", "tab.downloads": "Downloads", "tab.settings": "Instellingen",
       "ov.refresh": "Vernieuwen", "ov.updated": "Bijgewerkt om {t}", "ov.loading": "Laden…",
       "ins.title": "Gebruikers", "ins.week": "Week", "ins.month": "Maand", "ins.quarter": "Kwartaal", "ins.year": "Jaar",
       "ins.range": "Periode", "ins.series": "Reeksen", "ins.prev": "Vorige periode", "ins.next": "Volgende periode",
@@ -72,7 +90,25 @@
       "login.busy": "Signing in…", "login.missing": "Enter your username and password.",
       "setup.title": "Not set up yet",
       "setup.text": "Tunr's Supabase project isn't linked yet. Put the public URL and the publishable key in web/config.js and publish the dashboard again.",
-      "tab.overview": "Overview", "tab.downloads": "Downloads", "tab.settings": "Settings",
+      "tab.overview": "Overview", "tab.ads": "Ads",
+      "ad.sub": "Banners in the Tunr apps (iPhone, iPad, Mac, Android, Windows and the web player). Upload an image (PNG, JPEG, GIF or WebP) or paste a URL, plus a link; the image must match the size of the spot.",
+      "ad.new": "New ad", "ad.edit": "Edit ad", "ad.spot": "Spot", "ad.titleF": "Title (also for screen readers)",
+      "ad.image": "or paste an image URL (https)", "ad.imageF": "Image", "ad.upload": "Upload file", "ad.uploading": "Uploading… {p}", "ad.uploaded": "Uploaded: {n} ({s})", "ad.badFile": "Choose a PNG, JPEG, GIF or WebP of at most 3 MB.", "ad.link": "Link on tap (https)", "ad.from": "From (optional)", "ad.to": "Until (optional, inclusive)",
+      "ad.activeF": "Active", "ad.preview": "Preview", "ad.noImage": "No image yet", "ad.tag": "Ad", "ad.save": "Save", "ad.cancel": "Cancel",
+      "ad.note": "A click is counted anonymously (day and ad, no IP). Several active ads on one spot: the app picks one each time.",
+      "ad.s.discover": "Discover", "ad.s.discoverSub": "At the top of Discover",
+      "ad.s.player": "Player", "ad.s.playerSub": "In the player, above Similar stations",
+      "ad.s.library": "Library", "ad.s.librarySub": "At the top of the Library",
+      "ad.size": "Size: {w} × {h} px ({r}) · PNG, JPEG, GIF or WebP, max 3 MB (ideally ≤ 300 kB, GIF ≤ 1 MB)", "ad.fmt": "{w} × {h} px · {r}",
+      "ad.none": "No ads on this spot; the spot is hidden in the apps.",
+      "ad.on": "Active", "ad.off": "Off", "ad.wait": "Scheduled", "ad.over": "Expired", "ad.always": "Always",
+      "ad.range": "{a} – {b}", "ad.fromOnly": "from {a}", "ad.toOnly": "until {b}",
+      "ad.clicks": "{t} clicks · {m} in 30 days", "ad.editB": "Edit", "ad.delete": "Delete",
+      "ad.confirmDelete": "Delete ad \"{n}\"? Its clicks are removed too.", "ad.saved": "Ad saved", "ad.deleted": "Ad deleted",
+      "ad.chkOk": "Size is right: {w} × {h} px.", "ad.chkRatio": "Note: the image is {w} × {h} px; this spot expects {ew} × {eh} px. It will be cropped.",
+      "ad.chkSmall": "Note: {w} × {h} px is smaller than {ew} × {eh} px and may look blurry.", "ad.chkFail": "The image doesn't load. Check the URL (https, public).",
+      "e.bad_spot": "Choose a spot.", "e.bad_image_url": "Enter a valid image URL starting with https://.", "e.bad_link_url": "Enter a valid link starting with https://.",
+      "e.bad_date": "Check the dates (end not before start).", "e.bad_type": "Only PNG, JPEG, GIF or WebP.", "e.too_large": "The file is larger than 3 MB.", "e.bad_size": "The file is empty.", "e.upload_failed": "Upload failed. Please try again.", "e.too_many": "At most 60 ads. Delete an old one first.", "e.not_found": "This ad no longer exists.", "tab.downloads": "Downloads", "tab.settings": "Settings",
       "ov.refresh": "Refresh", "ov.updated": "Updated at {t}", "ov.loading": "Loading…",
       "ins.title": "Users", "ins.week": "Week", "ins.month": "Month", "ins.quarter": "Quarter", "ins.year": "Year",
       "ins.range": "Period", "ins.series": "Series", "ins.prev": "Previous period", "ins.next": "Next period",
@@ -163,6 +199,7 @@
     document.title = `${t("brand.tag")} · Tunr`;
     if (stats) renderStats();
     if (builds) renderBuilds();
+    if (ads) { renderAds(); fillSpotSelect(); }
     renderSession();
   }
   document.addEventListener("click", (e) => {
@@ -222,11 +259,11 @@
     $("app").classList.remove("hidden");
     $("aboutBackend").textContent = CFG.url.replace(/^https:\/\//, "").replace(/\/+$/, "");
     const tab = (location.hash || "").slice(1);
-    selectTab(["overview", "downloads", "settings"].includes(tab) ? tab : "overview", false);
+    selectTab(TABS.includes(tab) ? tab : "overview", false);
   }
   function logout(msg) {
     setSession(null);
-    stats = null; builds = null; lastPd0 = null;
+    stats = null; builds = null; ads = null; lastPd0 = null; closeAdForm();
     statsCache.clear();
     closeFull();
     clearInterval(timer);
@@ -252,7 +289,7 @@
   });
 
   // tabs (ook met pijltjestoetsen)
-  const TABS = ["overview", "downloads", "settings"];
+  const TABS = ["overview", "ads", "downloads", "settings"];
   let current = "overview";
   function selectTab(name, focus) {
     current = name;
@@ -266,6 +303,7 @@
     history.replaceState(null, "", name === "overview" ? location.pathname : `#${name}`);
     if (name === "overview") { if (!stats) loadStats(); else renderInsights(); }
     if (name === "downloads" && !builds) loadBuilds();
+    if (name === "ads" && !ads) loadAds();
     if (name === "settings") renderSession();
     window.scrollTo(0, 0);
   }
@@ -967,6 +1005,177 @@
     } catch (err) {
       if (err.code !== "auth") toast(errText(err));
     } finally { setTimeout(() => { b.disabled = false; }, 1200); }
+  });
+
+  // ---------- Advertenties ----------
+  // ads_list / ad_save / ad_delete (docs/CONTRACT.md, Advertenties). Voorbeelden laden de afbeelding van de adverteerder (CSP img-src https:).
+  let ads = null, editing = null, chkSeq = 0;
+  const ratioText = (w, h) => { const g = (a, b) => (b ? g(b, a % b) : a); const d = g(w, h); return `${w / d} : ${h / d}`; };
+  const spotOf = (key) => (ads && ads.spots || []).find((s) => s.key === key) || { key, w: 1200, h: 300 };
+  const isHttps = (u) => { try { const x = new URL(u); return x.protocol === "https:"; } catch { return false; } };
+  const today = () => new Date().toISOString().slice(0, 10);
+  function adState(a) {
+    if (!a.active) return "off";
+    if (a.starts_on && a.starts_on > today()) return "wait";
+    if (a.ends_on && a.ends_on < today()) return "over";
+    return "on";
+  }
+  const dShort = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  function adRange(a) {
+    if (a.starts_on && a.ends_on) return t("ad.range", { a: dShort(a.starts_on), b: dShort(a.ends_on) });
+    if (a.starts_on) return t("ad.fromOnly", { a: dShort(a.starts_on) });
+    if (a.ends_on) return t("ad.toOnly", { b: dShort(a.ends_on) });
+    return t("ad.always");
+  }
+  async function loadAds() {
+    const btn = $("adRefresh");
+    btn.classList.add("busy"); btn.disabled = true;
+    try {
+      ads = await call("ads_list");
+      $("adErr").classList.add("hidden");
+      fillSpotSelect();
+      renderAds();
+    } catch (e) {
+      if (e.code === "auth") return;
+      $("adErr").textContent = errText(e);
+      $("adErr").classList.remove("hidden");
+    } finally { btn.classList.remove("busy"); btn.disabled = false; $("ads").removeAttribute("aria-busy"); }
+  }
+  $("adRefresh").addEventListener("click", loadAds);
+  function renderAds() {
+    const box = $("ads");
+    if (!ads) return;
+    const list = Array.isArray(ads.ads) ? ads.ads : [];
+    box.innerHTML = (ads.spots || []).map((sp) => {
+      const items = list.filter((a) => a.spot === sp.key);
+      const r6 = sp.w / sp.h > 5 ? " r6" : "";
+      return `<article class="card adspot">
+        <header class="card-h"><div><h2>${esc(t(`ad.s.${sp.key}`))}</h2><p class="muted sm">${esc(t(`ad.s.${sp.key}Sub`))}</p></div>
+          <span class="fmt">${esc(t("ad.fmt", { w: sp.w, h: sp.h, r: ratioText(sp.w, sp.h) }))}</span></header>
+        ${items.length ? `<ul class="adlist">${items.map((a) => {
+          const st = adState(a);
+          return `<li class="aditem">
+            <div class="adprev${r6}"><img src="${esc(a.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer"><i class="adtag">${esc(t("ad.tag"))}</i></div>
+            <div><div class="t">${esc(a.title || "—")}<span class="st ${st === "on" ? "on" : st === "wait" ? "wait" : "off"}">${esc(t(`ad.${st}`))}</span></div>
+              <div class="u">${esc(a.link_url)}</div>
+              <div class="m">${esc(adRange(a))} · ${esc(t("ad.clicks", { t: nf(a.clicks_total || 0), m: nf(a.clicks_30d || 0) }))}</div></div>
+            <div class="acts"><button class="btn ghost sm" type="button" data-adedit="${esc(a.id)}">${esc(t("ad.editB"))}</button>
+              <button class="btn danger sm" type="button" data-addel="${esc(a.id)}">${esc(t("ad.delete"))}</button></div>
+          </li>`;
+        }).join("")}</ul>` : `<p class="adempty">${esc(t("ad.none"))}</p>`}
+      </article>`;
+    }).join("");
+  }
+  function fillSpotSelect() {
+    const sel = $("afSpot"), v = sel.value;
+    sel.innerHTML = (ads && ads.spots || []).map((sp) => `<option value="${esc(sp.key)}">${esc(t(`ad.s.${sp.key}`))} · ${sp.w} × ${sp.h}</option>`).join("");
+    if (v) sel.value = v;
+    spotChanged();
+  }
+  function spotChanged() {
+    const sp = spotOf($("afSpot").value);
+    $("afSize").textContent = t("ad.size", { w: sp.w, h: sp.h, r: ratioText(sp.w, sp.h) });
+    $("afPrev").classList.toggle("r6", sp.w / sp.h > 5);
+    checkImage();
+  }
+  function checkImage() {
+    const url = $("afImage").value.trim(), img = $("afImg"), out = $("afCheck"), seq = ++chkSeq;
+    out.textContent = ""; out.classList.remove("warn");
+    if (!isHttps(url)) { img.removeAttribute("src"); $("afPrevEmpty").classList.remove("hidden"); return; }
+    $("afPrevEmpty").classList.add("hidden");
+    const sp = spotOf($("afSpot").value);
+    const probe = new Image();
+    probe.referrerPolicy = "no-referrer";
+    probe.onload = () => {
+      if (seq !== chkSeq) return;
+      const w = probe.naturalWidth, h = probe.naturalHeight;
+      const off = Math.abs(w / h - sp.w / sp.h) / (sp.w / sp.h);
+      if (off > 0.05) { out.textContent = t("ad.chkRatio", { w, h, ew: sp.w, eh: sp.h }); out.classList.add("warn"); }
+      else if (w < sp.w * 0.75) { out.textContent = t("ad.chkSmall", { w, h, ew: sp.w, eh: sp.h }); out.classList.add("warn"); }
+      else out.textContent = t("ad.chkOk", { w, h });
+    };
+    probe.onerror = () => { if (seq === chkSeq) { out.textContent = t("ad.chkFail"); out.classList.add("warn"); } };
+    probe.src = url;
+    img.referrerPolicy = "no-referrer";
+    img.src = url;
+  }
+  let chkT = 0;
+  $("afImage").addEventListener("input", () => { clearTimeout(chkT); chkT = setTimeout(checkImage, 350); });
+  $("afSpot").addEventListener("change", spotChanged);
+  // uploaden: ad_upload geeft een kortgeldige link van Supabase Storage; daar gaat het bestand met PUT heen
+  const AD_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"], AD_MAX = 3 * 1024 * 1024;
+  $("afFile").addEventListener("change", async () => {
+    const f = $("afFile").files && $("afFile").files[0], out = $("afUp");
+    $("afFile").value = "";
+    if (!f) return;
+    out.classList.remove("warn");
+    if (!AD_TYPES.includes(f.type) || f.size <= 0 || f.size > AD_MAX) { out.textContent = t("ad.badFile"); out.classList.add("warn"); return; }
+    const save = $("afSave");
+    save.disabled = true;
+    out.textContent = t("ad.uploading", { p: fmtSize(f.size) });
+    try {
+      const r = await call("ad_upload", { spot: $("afSpot").value, type: f.type, size: f.size });
+      if (typeof r.upload_url !== "string" || !r.upload_url.startsWith(CFG.url.replace(/\/+$/, ""))) throw Object.assign(new Error("x"), { code: "upload_failed" });
+      const res = await fetch(r.upload_url, { method: "PUT", headers: { "Content-Type": f.type, "cache-control": "max-age=31536000" }, body: f });
+      if (!res.ok) throw Object.assign(new Error("x"), { code: "upload_failed" });
+      $("afImage").value = r.image_url;
+      out.textContent = t("ad.uploaded", { n: f.name, s: fmtSize(f.size) });
+      checkImage();
+    } catch (err) {
+      if (err.code !== "auth") { out.textContent = errText(err); out.classList.add("warn"); }
+    } finally { save.disabled = false; }
+  });
+  function openAdForm(a) {
+    editing = a ? a.id : null;
+    $("adFormTitle").textContent = t(a ? "ad.edit" : "ad.new");
+    $("afSpot").value = a ? a.spot : ((ads && ads.spots && ads.spots[0] && ads.spots[0].key) || "discover");
+    $("afTitle").value = a ? a.title : "";
+    $("afImage").value = a ? a.image_url : "";
+    $("afLink").value = a ? a.link_url : "";
+    $("afFrom").value = a && a.starts_on ? a.starts_on : "";
+    $("afTo").value = a && a.ends_on ? a.ends_on : "";
+    $("afActive").checked = a ? !!a.active : true;
+    $("afErr").textContent = "";
+    $("afUp").textContent = "";
+    $("adForm").classList.remove("hidden");
+    spotChanged();
+    $("adForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => $(a ? "afTitle" : "afSpot").focus(), 200);
+  }
+  function closeAdForm() { editing = null; $("adForm").classList.add("hidden"); }
+  $("adNew").addEventListener("click", () => { if (!ads) loadAds().then(() => openAdForm(null)); else openAdForm(null); });
+  $("afCancel").addEventListener("click", closeAdForm);
+  $("adForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const b = $("afSave");
+    b.disabled = true; $("afErr").textContent = "";
+    try {
+      await call("ad_save", {
+        ...(editing ? { id: editing } : {}),
+        spot: $("afSpot").value, title: $("afTitle").value.trim(), image_url: $("afImage").value.trim(), link_url: $("afLink").value.trim(),
+        active: $("afActive").checked, starts_on: $("afFrom").value || null, ends_on: $("afTo").value || null,
+      });
+      closeAdForm();
+      toast(t("ad.saved"));
+      await loadAds();
+    } catch (err) {
+      if (err.code !== "auth") $("afErr").textContent = errText(err);
+    } finally { b.disabled = false; }
+  });
+  $("ads").addEventListener("click", async (e) => {
+    const ed = e.target.closest("[data-adedit]");
+    if (ed) { openAdForm((ads.ads || []).find((a) => a.id === ed.dataset.adedit)); return; }
+    const del = e.target.closest("[data-addel]");
+    if (!del) return;
+    const a = (ads.ads || []).find((x) => x.id === del.dataset.addel);
+    if (!a || !window.confirm(t("ad.confirmDelete", { n: a.title || a.link_url }))) return;
+    del.disabled = true;
+    try {
+      await call("ad_delete", { id: a.id });
+      if (editing === a.id) closeAdForm();
+      toast(t("ad.deleted"));
+      await loadAds();
+    } catch (err) { if (err.code !== "auth") toast(errText(err)); del.disabled = false; }
   });
 
   // ---------- Instellingen ----------

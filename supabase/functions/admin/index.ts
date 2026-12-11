@@ -8,13 +8,18 @@
 //                                    (days ∈ 7|30|90|365, offset = periodes terug, offset*days ≤ 400; anders 400 {error:"bad_range"})
 //   builds      {}                   -> {ready, platforms: {apple, android, play, wear, wearplay, windows, beheer}, reason?}
 //   build_link  {platform, file?}    -> {url, expires, file, size}  (10 minuten geldig; expires = ISO 8601)
+//   ads_list    {}                   -> {spots:[{key,w,h}], ads:[{id,spot,title,image_url,link_url,active,starts_on,ends_on,…,clicks_total,clicks_30d}]}
+//   ad_save     {id?, spot, title?, image_url, link_url, active?, starts_on?, ends_on?} -> {ok, id}   (zonder id = nieuw)
+//   ad_delete   {id}                 -> {ok}                       (een geüploade afbeelding gaat mee)
+//   ad_upload   {spot, type, size}   -> {upload_url, image_url}    (PUT het bestand naar upload_url; 2 uur geldig; PNG/JPEG/GIF/WebP ≤ 3 MB)
 //   Fouten: 401 {error:"unauthorized"}, 400/429/500/502/503 {error}.
-// Logboek (admin_audit): login, login_failed, login_locked, logout_all, build_link (platform/bestand), cleanup; IP alleen gehasht.
+// Logboek (admin_audit): login, login_failed, login_locked, logout_all, build_link (platform/bestand), ad_save, ad_delete, ad_upload, cleanup; IP alleen gehasht.
 // Nooit loggen: wachtwoorden, tokens, sleutels, downloadlinks.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { bearer, FailureLog, GLOBAL_MAX, hashIp, LOCK_MAX, LOCK_WINDOW_S, lockRetryAfter, readToken, sameSecret, signToken } from "./auth.ts";
 import { cleanStats, parseRange } from "./stats.ts";
 import { cleanPresskit, parsePresskitMeta, PRESSKIT_META_URL, type PresskitMeta } from "./presskit.ts";
+import { AD_BUCKET, cleanAdList, isAdId, MAX_ADS, ownImagePath, parseAdInput, parseUpload, publicImageUrl } from "./ads.ts";
 import { buildUrl, cleanManifest, emptyManifest, findBuild, isBuildPlatform, isValidBuildFile, LINK_TTL, type Manifest, MIN_KEY, signBuildToken } from "./builds.ts";
 
 const env = (k: string) => (Deno.env.get(k) ?? "").trim();
@@ -22,6 +27,13 @@ const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 const tokenSecret = () => env("TUNR_TOKEN_SECRET");
+/** Geüploade afbeelding weghalen (alleen eigen uploads in de bucket ads); fouten alleen loggen. */
+async function removeOwnImage(url: unknown) {
+  const path = ownImagePath(env("SUPABASE_URL"), url);
+  if (!path) return;
+  const { error } = await db.storage.from(AD_BUCKET).remove([path]);
+  if (error) console.error("admin", "ad_image_remove", error.message);
+}
 const configured = () => !!(env("TUNR_ADMIN_USER") && Deno.env.get("TUNR_ADMIN_PASSWORD") && tokenSecret().length >= 32);
 
 // ---- CORS: het dashboard op https://beheer.tunr.online (en localhost om te testen); de Beheer-app stuurt geen Origin ----
@@ -252,6 +264,52 @@ Deno.serve(async (req) => {
         const { token, exp } = await signBuildToken(buildsKey(), `${body.platform}/${b.file}`, LINK_TTL);
         await audit("build_link", ipHash, `${body.platform}/${b.file}`);
         return json({ url: buildUrl(token), expires: new Date(exp * 1000).toISOString(), file: b.file, size: b.size });
+      }
+      case "ads_list": {
+        const [{ data, error }, clicks] = await Promise.all([
+          db.from("ads").select("id,spot,title,image_url,link_url,active,starts_on,ends_on,created_at,updated_at")
+            .order("spot").order("created_at", { ascending: false }).limit(MAX_ADS),
+          db.rpc("tunr_ad_stats"),
+        ]);
+        if (error) throw new Error(error.message);
+        if (clicks.error) console.error("admin", "ad_stats", clicks.error.message);
+        return json(cleanAdList(data, clicks.data));
+      }
+      case "ad_save": {
+        const ad = parseAdInput(body);
+        if ("error" in ad) return json(ad, 400);
+        if (body.id !== undefined && body.id !== null && body.id !== "") {
+          if (!isAdId(body.id)) return json({ error: "bad_id" }, 400);
+          const { data: old } = await db.from("ads").select("image_url").eq("id", body.id).maybeSingle();
+          const { data, error } = await db.from("ads").update({ ...ad, updated_at: new Date().toISOString() }).eq("id", body.id).select("id");
+          if (error) throw new Error(error.message);
+          if (!data?.length) return json({ error: "not_found" }, 404);
+          if (old && old.image_url !== ad.image_url) await removeOwnImage(old.image_url);
+          await audit("ad_save", ipHash, `${ad.spot}/${body.id}`);
+          return json({ ok: true, id: body.id });
+        }
+        const { count } = await db.from("ads").select("id", { count: "exact", head: true });
+        if ((count ?? 0) >= MAX_ADS) return json({ error: "too_many" }, 400);
+        const { data, error } = await db.from("ads").insert(ad).select("id").single();
+        if (error) throw new Error(error.message);
+        await audit("ad_save", ipHash, `${ad.spot}/${data.id} (nieuw)`);
+        return json({ ok: true, id: data.id });
+      }
+      case "ad_delete": {
+        if (!isAdId(body.id)) return json({ error: "bad_id" }, 400);
+        const { data: gone, error } = await db.from("ads").delete().eq("id", body.id).select("image_url");
+        if (error) throw new Error(error.message);
+        for (const r of gone ?? []) await removeOwnImage(r.image_url);
+        await audit("ad_delete", ipHash, String(body.id));
+        return json({ ok: true });
+      }
+      case "ad_upload": {
+        const u = parseUpload(body, crypto.randomUUID());
+        if ("error" in u) return json(u, u.error === "too_large" ? 413 : 400);
+        const { data, error } = await db.storage.from(AD_BUCKET).createSignedUploadUrl(u.path);
+        if (error || !data?.signedUrl) throw new Error(error?.message ?? "signed_upload");
+        await audit("ad_upload", ipHash, u.path);
+        return json({ upload_url: data.signedUrl, image_url: publicImageUrl(env("SUPABASE_URL"), u.path), type: u.type });
       }
       default:
         return json({ error: "unknown_action" }, 400);

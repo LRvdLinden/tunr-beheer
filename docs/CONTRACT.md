@@ -6,8 +6,8 @@ Dit document is de bron van waarheid voor alle onderdelen. Wijzig het eerst hier
 
 | Onderdeel | Waar | Wat |
 |---|---|---|
-| Supabase-project **tunr** | supabase.com (eigen project, los van Bingr) | tabellen `installs`, `install_days`, `admin_token_state`, `admin_audit`, `presskit_downloads`; Edge Functions `ping` en `presskit` (openbaar) en `admin` (beheer) |
-| Dashboard | repo `LRvdLinden/tunr-beheer`, map `web/` → **https://beheer.tunr.online** (FTPS) | statische HTML/JS/CSS; tabs Overzicht, Downloads, Instellingen; `dl.php` + afgesloten map `builds/` |
+| Supabase-project **tunr** | supabase.com (eigen project, los van Bingr) | tabellen `installs`, `install_days`, `admin_token_state`, `admin_audit`, `presskit_downloads`, `ads`, `ad_clicks`; Storage-bucket `ads`; Edge Functions `ping`, `presskit` en `ads` (openbaar) en `admin` (beheer) |
+| Dashboard | repo `LRvdLinden/tunr-beheer`, map `web/` → **https://beheer.tunr.online** (FTPS) | statische HTML/JS/CSS; tabs Overzicht, Advertenties, Downloads, Instellingen; `dl.php` + afgesloten map `builds/` |
 | Beheer-app **BeheerTunr** | repo `tunr-beheer`, map `apple/` | SwiftUI, één multiplatform-target (iOS/iPadOS 17+, macOS 14+), bundle-id `nl.lrvdlinden.tunr.beheer`, Team `EU3UY476T6` |
 | Tunr-apps + webspeler | repo `int-radio-app` | sturen een anonieme **ping**; build-workflows zetten Xcode-zip en APK via FTPS in `builds/` van beheer.tunr.online (niet meer op GitHub) |
 | Presskit | repo `int-radio-app`, workflow *Website* + `tools/make_presskit.py` → **https://tunr.online/presskit/** | `Tunr-PressKit.zip` + `presskit.json`, gemaakt uit `appstore/` van deze repo; footer-link **PressKit** op tunr.online → functie `presskit` |
@@ -137,6 +137,41 @@ Opschonen: installs zonder ping in 400 dagen en `install_days` ouder dan 400 dag
 - `build_link` `{platform, file}` → `{ url, expires }` = `https://beheer.tunr.online/dl.php?t=<token>` (10 minuten). Audit `build_link` (platform + bestand).
 - Fout: 401 `{error:"unauthorized"}` (token ongeldig/verlopen/oude versie), 400/429/500 met `{error}`.
 
+## Advertenties
+
+Banners in de Tunr-apps, beheerd in het dashboard en de Beheer-app (tab **Advertenties**). Per advertentie **upload** je een afbeelding (**PNG, JPEG, GIF (ook bewegend) of WebP**, max. **3 MB**) of plak je een afbeeldings-URL, plus een **link** (`https://`). Uploads staan in Supabase Storage, bucket **`ads`** (openbaar leesbaar, pad `<spot>/<uuid>.<ext>`, `{SUPABASE_URL}/storage/v1/object/public/ads/…`); een upload die niet meer gebruikt wordt (afbeelding vervangen of advertentie verwijderd) wordt meteen weggehaald.
+
+**Plekken en formaten** (vast; de afbeelding wordt in deze verhouding getoond, bijsnijden met *aspect fill*; PNG/JPEG/WebP liefst ≤ 300 kB, GIF liefst ≤ 1 MB):
+
+| Plek (`spot`) | Waar in de apps | Formaat | Verhouding |
+|---|---|---|---|
+| `discover` | Ontdek, bovenaan | **1200 × 300** px | 4 : 1 |
+| `player` | Speler (zender), onder de speler en boven Vergelijkbare zenders | **1200 × 200** px | 6 : 1 |
+| `library` | Bibliotheek, bovenaan | **1200 × 300** px | 4 : 1 |
+
+Apps: iPhone, iPad, Mac (Apple), Android-telefoon/tablet, Windows en de webspeler (`tunr.online/web/`, `website/assets/js/ads.js`). Niet op Apple TV, Android TV, Apple Watch, Wear OS en CarPlay/Android Auto. Meerdere actieve advertenties op één plek: de app kiest er per keer openen willekeurig één. Geen actieve advertentie = de plek is onzichtbaar (geen lege ruimte). Klein label **Advertentie** / **Ad** op de banner. Een GIF speelt zijn animatie af (herhalend; met *Beweging beperken* aan alleen het eerste beeld). Dashboard en app tonen per plek het formaat en waarschuwen als de afbeelding een andere verhouding heeft (meer dan 5 % afwijking) of niet laadt.
+
+Database: `ads` (`id` uuid, `spot`, `title` (max 80, ook toegankelijkheidslabel), `image_url`, `link_url`, `active`, `starts_on`, `ends_on` (datums UTC, inclusief, leeg = altijd), `created_at`, `updated_at`) en `ad_clicks` (`ad_id`, `day`, `clicks`); SQL `tunr_ad_click(p_id)` en `tunr_ad_stats()` → `[{id, total, last_30d}]` (service role). Maximaal 60 advertenties.
+
+### Functie `ads` (openbaar, `verify_jwt = false`)
+
+- `GET {SUPABASE_URL}/functions/v1/ads` (geen apikey nodig) → `Cache-Control: public, max-age=300`, CORS `*`:
+```json
+{ "spots": { "discover": {"w":1200,"h":300}, "player": {"w":1200,"h":200}, "library": {"w":1200,"h":300} },
+  "ads": [ { "id": "<uuid>", "spot": "discover", "title": "Bingr", "image": "https://…/banner.png",
+             "url": "{SUPABASE_URL}/functions/v1/ads?go=<uuid>", "w": 1200, "h": 300 } ] }
+```
+  Alleen actieve advertenties binnen de looptijd. De functie houdt de lijst 1 minuut in het geheugen.
+- `GET …/ads?go=<uuid>` → **302** naar `link_url` (onbekend, uit of verlopen: naar `https://tunr.online/`), `Cache-Control: no-store`, `Referrer-Policy: no-referrer`. Telt één klik (dag + advertentie; **geen IP**), niet voor HEAD of robots, max. 20 per IP per uur (geheugen, best effort).
+- Apps: lijst ophalen bij het starten en bij terugkomen als die ouder is dan 15 minuten (fouten negeren, laatste lijst houden); de afbeelding laden zoals een zenderlogo (cache); tikken opent `url` in de standaardbrowser. Geen install-id, geen tracking, ook niet als de statistieken uit staan.
+
+### Acties in `admin`
+
+- `ads_list` → `{ spots: [{key, w, h}], ads: [{id, spot, title, image_url, link_url, active, starts_on, ends_on, created_at, updated_at, clicks_total, clicks_30d}] }` (per plek, nieuwste eerst).
+- `ad_save` `{id?, spot, title?, image_url, link_url, active? (standaard true), starts_on?, ends_on?}` → `{ok, id}`. Zonder `id` = nieuw. Fouten 400: `bad_spot`, `bad_image_url`, `bad_link_url` (alleen `https://`, max. 500 tekens, geen inloggegevens), `bad_date` (geen geldige `YYYY-MM-DD` of einde vóór begin), `bad_id`, `too_many`; 404 `not_found`. Audit `ad_save` (plek/id).
+- `ad_delete` `{id}` → `{ok}` (kliks en een eigen upload gaan mee). Audit `ad_delete`.
+- `ad_upload` `{spot, type, size}` → `{ upload_url, image_url, type }`. `type` ∈ `image/png`, `image/jpeg`, `image/gif`, `image/webp`; `size` in bytes, ≤ 3 145 728 (anders 413 `too_large`; 400 `bad_type`, `bad_size`, `bad_spot`). Daarna **`PUT upload_url`** met het bestand als body en `Content-Type: <type>` (Supabase Storage, link 2 uur geldig), en `image_url` gebruiken in `ad_save`. Audit `ad_upload` (pad).
+
 ## Downloads (buildpakketten)
 
 Op de server van beheer.tunr.online:
@@ -164,6 +199,7 @@ Er komt nooit een pakket op GitHub (geen repo, geen release, geen artefact).
 
 - **Inloggen**: gebruikersnaam + wachtwoord. App: token in de Keychain (alleen dit apparaat), Face ID/Touch ID-vergrendeling (standaard aan).
 - **Overzicht**: kengetallen (Gebruikers totaal, Actief vandaag, Actief 7 dagen, Actief 30 dagen, Nieuw vandaag, Nieuw 7 dagen, CarPlay/Android Auto); grafiekkaart **Gebruikers** in de stijl van Homey Insights: periodekeuze Week · Maand · Kwartaal · Jaar (7/30/90/365 dagen), pijltjes ‹ › om een periode terug/vooruit te gaan (› uit bij de huidige periode, ‹ uit voorbij de bewaartermijn) met het periodelabel (bv. "18 sep – 17 okt 2026"), reeksen als aan/uit-chips: **Actieve gebruikers** (vloeiende lijn + verloopvlak, #FF5A1F → #FFB020) en **Nieuwe gebruikers** (staafjes, #22D3EE; eigen as rechts als beide zichtbaar zijn), horizontale hulplijnen met aslabels, datumlabels die uitdunnen per periode, kruisdraad bij aanwijzen/slepen (verticale lijn, punt per reeks, label met datum en waarden; web: ook met de pijltjestoetsen), samenvatting onder de grafiek (Min · Max · Gem. · Laatste, bij nieuw ook Totaal) en vergroten (volledig scherm; web: Esc sluit); verdeling **per platform** (iPhone, iPad, Mac, Apple TV, Apple Watch, Android, Android TV, Wear OS, Windows, Web), **per type apparaat**, **app-versies**, **landen** (vlag + naam) en **talen**; elk als staafjes met aantallen en percentages; kaart **PressKit**: huidige versie, datum, grootte, aantal bestanden, downloads totaal en laatste 30 dagen, staafjes per dag (30 dagen), lijst per versie en de link **Download presskit** (opent `presskit.url`, telt niet mee). Vernieuwen-knop; "bijgewerkt om …".
+- **Advertenties**: per plek een kaart met naam, plaats in de app en het formaat (bv. "1200 × 300 px (4 : 1)"); daaronder de advertenties van die plek met voorbeeld (in de verhouding van de plek), titel, link, looptijd, aan/uit, kliks (totaal en 30 dagen), **Bewerken** en **Verwijderen** (met bevestiging). Knop **Nieuwe advertentie**: plek, titel, afbeelding **uploaden** (PNG/JPEG/GIF/WebP; app: ook uit Foto's) of een afbeeldings-URL plakken (met live voorbeeld en controle van het formaat), link, van/tot (optioneel), actief.
 - **Downloads**: per platform (Apple, Android, Google Play (.aab), Wear OS (.apk), Wear OS (Google Play) (.aab), Windows (.exe), BeheerTunr) de nieuwste build (versie, build, datum, grootte, notities) met **Downloaden** (opent de kortgeldige link) en de oudere builds. Een manifest zonder sleutel voor een platform (bv. `wear`, `wearplay` of `windows` in oudere manifesten) telt als leeg.
 - **Instellingen**: uitloggen, overal uitloggen, (app) vergrendelen aan/uit, links naar tunr.online en de webspeler.
 - Stijl: Tunr-huisstijl (donker #0A0A0C, accent #FF5A1F → #FFB020), NL (standaard) / EN.
