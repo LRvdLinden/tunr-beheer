@@ -8,6 +8,7 @@
 #   LRBEHEER_GH_READ                                            GitHub-token, alleen lezen (optioneel)
 #   LRBEHEER_ADMIN_USER, LRBEHEER_ADMIN_PASSWORD                gedeelde beheer-inlog (Bekendr-beheer)
 #   LRBEHEER_ASC_KEY_ID, LRBEHEER_ASC_ISSUER_ID, LRBEHEER_ASC_KEY_P8, LRBEHEER_ASC_VENDOR   App Store Connect (optioneel)
+#   LRBEHEER_STANDR_URL, LRBEHEER_STANDR_SERVICE_KEY            Standr-project: tab Tarieven in het beheer (optioneel)
 # Het cron-geheim wordt elke run nieuw gemaakt en in de functie én de pg_cron-taak gezet.
 name: LRbeheer
 
@@ -101,6 +102,8 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.LRBEHEER_ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.LRBEHEER_ASC_KEY_P8 }}
           ASC_VENDOR: ${{ secrets.LRBEHEER_ASC_VENDOR }}
+          STANDR_URL: ${{ secrets.LRBEHEER_STANDR_URL }}
+          STANDR_KEY: ${{ secrets.LRBEHEER_STANDR_SERVICE_KEY }}
         run: |
           one() { printf '%s' "$1" | awk 'BEGIN{ORS="\\n"} {print}'; }
           f="$(mktemp)"
@@ -116,7 +119,10 @@ jobs:
             [ -z "$ASC_ISSUER_ID" ] || printf 'ASC_ISSUER_ID=%s\n' "$ASC_ISSUER_ID"
             [ -z "$ASC_KEY_P8" ] || printf 'ASC_KEY_P8=%s\n' "$(one "$ASC_KEY_P8")"
             [ -z "$ASC_VENDOR" ] || printf 'ASC_VENDOR_NUMBER=%s\n' "$ASC_VENDOR"
+            [ -z "$STANDR_URL" ] || printf 'STANDR_SUPABASE_URL=%s\n' "$STANDR_URL"
+            [ -z "$STANDR_KEY" ] || printf 'STANDR_SERVICE_ROLE_KEY=%s\n' "$STANDR_KEY"
           } > "$f"
+          [ -n "$STANDR_URL" ] && [ -n "$STANDR_KEY" ] || echo "::warning::Standr-project niet gekoppeld (LRBEHEER_STANDR_*): de tab Tarieven in het beheer werkt niet"
           [ -n "$B_USER" ] && [ -n "$B_PASS" ] || echo "::warning::Beheer-inlog ontbreekt: inloggen in het Bekendr-beheer lukt niet"
           [ -n "$ASC_KEY_P8" ] && [ -n "$ASC_VENDOR" ] || echo "::warning::App Store Connect niet compleet (.p8 of vendornummer): Bekendr telt alleen Android"
           supabase_ok=0
